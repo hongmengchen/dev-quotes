@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>开发金句</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.mjs"></script>
+</head>
+<body>
+  <main>
+    <header class="masthead">
+      <div><h1>开发金句</h1><p>收录值得反复回看的开发见解。</p></div>
+      <div class="actions"><button id="review" type="button">逐句回看</button><button id="add" class="primary" type="button">＋ 新增金句</button></div>
+    </header>
+    <section class="toolbar" aria-label="筛选金句">
+      <div class="segmented"><button id="all" type="button" aria-pressed="true">全部</button><button id="favorites" type="button" aria-pressed="false">已收藏</button></div>
+      <div class="fields"><select id="topic" aria-label="主题"><option value="">全部主题</option></select><input id="search" type="search" placeholder="搜索金句、主题或实践提示" aria-label="搜索金句"></div>
+    </section>
+    <p class="error" id="storage-error" role="alert" hidden></p>
+    <p id="count" class="count" role="status"></p>
+    <section id="cards" class="cards" aria-label="金句卡片"></section>
+    <section id="empty" class="empty" hidden><h2 id="empty-title"></h2><button id="empty-action" type="button"></button></section>
+  </main>
+  <dialog id="reader" aria-labelledby="reader-title">
+    <header class="dialog-head"><h2 id="reader-title">逐句回看</h2><button id="close-reader" type="button" class="quiet">关闭</button></header>
+    <section id="reader-body" aria-live="polite">
+      <p id="reader-topic" class="topic"></p>
+      <blockquote id="reader-text"></blockquote>
+      <section id="reader-context" class="context" hidden><h3>实践提示</h3><p id="reader-note"></p></section>
+    </section>
+    <p id="reader-error" class="error" role="alert" hidden></p>
+    <footer class="dialog-actions">
+      <button id="reader-star" type="button" aria-pressed="false">收藏</button><button id="edit" type="button">编辑</button>
+      <div class="pager"><button id="previous" type="button" aria-label="上一句">←</button><span id="position"></span><button id="next" type="button" aria-label="下一句">→</button></div>
+    </footer>
+  </dialog>
+  <dialog id="editor" aria-labelledby="editor-title">
+    <header class="dialog-head"><h2 id="editor-title">新增金句</h2></header>
+    <div class="editor-fields">
+      <label>金句正文<textarea id="text" rows="3" maxlength="500" placeholder="写下原句" required></textarea></label>
+      <label>主题 <small>选填</small><input id="edit-topic" maxlength="24" list="topics" placeholder="例如：需求沟通"><datalist id="topics"></datalist></label>
+      <label>实践提示 <small>选填</small><textarea id="note" rows="3" maxlength="2000" placeholder="这句话在什么场景下有用？"></textarea></label>
+      <p id="edit-error" class="error" role="alert" hidden></p>
+    </div>
+    <footer class="dialog-actions">
+      <button id="delete" type="button" class="quiet danger">删除金句</button>
+      <span id="confirmation" class="hint" hidden>确认删除这条金句？</span>
+      <div class="editor-buttons"><button id="cancel-edit" type="button">取消</button><button id="save" class="primary" type="button">保存</button></div>
+    </footer>
+  </dialog>
+  <template id="card">
+    <article class="card">
+      <header><span class="topic"></span><button type="button" class="star" aria-pressed="false"><span aria-hidden="true">☆</span></button></header>
+      <blockquote><p></p></blockquote>
+      <button type="button" class="read">阅读详情 <span aria-hidden="true">↗</span></button>
+    </article>
+  </template>
+</body>
+</html>
