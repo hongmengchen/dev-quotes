@@ -1,7 +1,7 @@
 {
   "id": "dev-quotes",
   "name": "开发金句 Dev Quotes",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "protocol": 2,
   "platforms": ["win32-x64"],
   "engines": { "harnessDesk": "^2.0.0" },

@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readLibrary, searchQuotes, saveQuote } from '../v2/ui/library.mjs';
+import { readLibrary, searchQuotes, saveQuote } from '../v2/ui/library.ts';
 
 const sample = { id: 'one', text: '确认交付项', topic: '沟通', note: '列出验收标准', favorite: true };
 
