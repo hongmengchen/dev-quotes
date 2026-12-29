@@ -1,35 +1,16 @@
 :root {
-  color-scheme: light;
-  --ground: #edf0f6;
-  --paper: #fafbfe;
-  --ink: #182347;
-  --muted: #4e5c75;
-  --rule: #c6cede;
-  --accent: #294898;
-  --featured: #1b2b58;
+  --ground: var(--base);
+  --paper: var(--panel);
+  --rule: var(--line);
+  --featured: light-dark(#1b2b58, #283d74);
   --featured-ink: #f3f6ff;
   --featured-text: #c5d4ff;
-  --gold: #ffe381;
-  --error: #a12b44;
+  --error: var(--warn);
   --serif: 'Noto Serif SC', 'Source Han Serif SC', 'Songti SC', 'SimSun', serif;
   font: 15px/1.55 system-ui, 'Microsoft YaHei UI', sans-serif;
   background: var(--ground);
   color: var(--ink);
 }
-:root[data-theme='dark'] { color-scheme: dark; }
-:root[data-theme='light'] { color-scheme: light; }
-@media (prefers-color-scheme: dark) { :root:not([data-theme='light']) { color-scheme: dark; } }
-:root:is([data-theme='dark']) {
-  --ground: #151d30; --paper: #1d2942; --ink: #eef2ff; --muted: #bec9e3;
-  --rule: #495c83; --accent: #c6d4ff; --featured: #283d74; --error: #ffb2c0;
-}
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme='light']) {
-    --ground: #151d30; --paper: #1d2942; --ink: #eef2ff; --muted: #bec9e3;
-    --rule: #495c83; --accent: #c6d4ff; --featured: #283d74; --error: #ffb2c0;
-  }
-}
-* { box-sizing: border-box; }
 body { margin: 0; }
 [hidden] { display: none !important; }
 main { max-width: 1220px; margin-inline: auto; padding: clamp(20px, 5vw, 64px); }
@@ -45,8 +26,8 @@ button:hover:not(:disabled), select:hover { border-color: var(--accent); }
 button:active:not(:disabled) { translate: 0 1px; }
 button:disabled { opacity: .48; cursor: default; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
-.primary { background: #294898; color: #fff; border-color: #294898; font-weight: 650; }
-.primary:hover:not(:disabled) { background: #213d83; color: #fff; }
+.primary { background: var(--accent); color: var(--base); border-color: var(--accent); font-weight: 650; }
+.primary:hover:not(:disabled) { background: var(--accent-hover); color: var(--base); }
 .toolbar { display: flex; justify-content: space-between; align-items: center; gap: 12px 20px; flex-wrap: wrap; padding: 20px 0 12px; }
 .segmented { display: flex; gap: 3px; padding: 3px; background: var(--paper); border: 1px solid var(--rule); border-radius: 8px; }
 .segmented button { border-color: transparent; min-height: 34px; background: transparent; }
